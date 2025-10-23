@@ -10,7 +10,7 @@ export function startPoller() {
   const ws = new WebSocket(BACKPACK_WS_URL);
 
   ws.on("open", () => {
-    console.log("✅ Connected to Backpack WebSocket");
+    console.log("Connected to Backpack WebSocket");
 
     
     const subscribeMsg = {

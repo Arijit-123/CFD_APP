@@ -1,9 +1,9 @@
 import { Request, Response } from "express";
 import { createMagictokenAndsendEmail, generateSessionToken } from "../services/authService.js";
-import prisma from "../lib/prisma.js"; // ✅ FIXED - import shared instance
+import prisma from "../lib/prisma.js"; 
 import bcrypt from "bcrypt";
 
-// ❌ REMOVED: const Prisma = new PrismaClient();
+
 
 export const signupcontroller = async (req: Request, res: Response) => {
     try {
@@ -20,7 +20,7 @@ export const signupcontroller = async (req: Request, res: Response) => {
             return res.status(400).json({ error: "User already exists" });
         }
 
-        // Hash password
+        
         const hashedPassword = await bcrypt.hash(password, 10);
 
         // Create new user
